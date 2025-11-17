@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dmn:definitions xmlns:dmn="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns="https://kie.apache.org/dmn/_CE857094-89F4-414A-AAA7-82255671EA27" xmlns:feel="http://www.omg.org/spec/DMN/20180521/FEEL/" xmlns:kie="http://www.drools.org/kie/dmn/1.2" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="_863E4307-EA43-41E3-A185-E7C22C6AE4C6" name="Vacation Days" typeLanguage="http://www.omg.org/spec/DMN/20180521/FEEL/" namespace="https://kie.apache.org/dmn/_CE857094-89F4-414A-AAA7-82255671EA27">
+  <dmn:extensionElements/>
+  <dmn:inputData id="_61FB6024-92BB-4C08-BCDD-A7DEED8B394F" name="Age">
+    <dmn:extensionElements/>
+    <dmn:variable id="_5CB02198-F64A-4659-B5CA-300C610B046D" name="Age" typeRef="number"/>
+  </dmn:inputData>
+  <dmn:inputData id="_10896489-3CDD-4E39-949B-70CF76F89C00" name="Years of Service">
+    <dmn:extensionElements/>
+    <dmn:variable id="_F5F06333-DB74-4B27-959D-E42CF126D84B" name="Years of Service" typeRef="number"/>
+  </dmn:inputData>
+  <dmn:decision id="_74744A00-F349-40A5-85F7-E53CFD024A12" name="Base Vacation Days">
+    <dmn:extensionElements/>
+    <dmn:variable id="_1F5E7C29-1E26-4B57-895B-6B1248C8FB9C" name="Base Vacation Days" typeRef="number"/>
+    <dmn:literalExpression id="_A34C83AD-882A-4541-A0E8-C9ABC7BA27F8">
+      <dmn:text>22</dmn:text>
+    </dmn:literalExpression>
+  </dmn:decision>
+  <dmn:decision id="_095614F9-B4E1-4FB6-B37B-50F60FE62E4E" name="Extra days case 1">
+    <dmn:extensionElements/>
+    <dmn:variable id="_9FE021DF-65F9-4E53-A775-648D1730A055" name="Extra days case 1" typeRef="number"/>
+    <dmn:informationRequirement id="_86EA1FF8-F728-4B0C-B7ED-4A9F2C4BC815">
+      <dmn:requiredInput href="#_61FB6024-92BB-4C08-BCDD-A7DEED8B394F"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_ADC2ED24-3AF5-4220-B67E-8373640EEA95">
+      <dmn:requiredInput href="#_10896489-3CDD-4E39-949B-70CF76F89C00"/>
+    </dmn:informationRequirement>
+    <dmn:decisionTable id="_380D96C9-F966-4EE6-9FD2-EC4B84785B5B" hitPolicy="COLLECT" aggregation="MAX" preferredOrientation="Rule-as-Row">
+      <dmn:input id="_4460DA07-F716-4BC4-A808-52AEBF5E7BFE">
+        <dmn:inputExpression typeRef="number">
+          <dmn:text>Age</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_B5D68584-3C71-4ACE-9099-5BEE9940F608">
+        <dmn:inputExpression typeRef="number">
+          <dmn:text>Years of Service</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:output id="_57315147-6084-4089-A7C2-0749D76AADF2"/>
+      <dmn:annotation name="annotation-1"/>
+      <dmn:rule id="_AE879CE6-C417-4F2D-B05D-77C688A6D9E4">
+        <dmn:inputEntry id="_0962DAC3-0A92-4405-9915-D67C3EA6BBD7">
+          <dmn:text>&lt;18, &gt;=60</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_2C7F7386-DE07-45A0-B7D4-847D153EDC8C">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_815EB6FC-5E65-4FC4-9A76-6AE739A99EB7">
+          <dmn:text>5</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_FD6C7DD9-588A-4F40-A5C7-4BEF98F3364B">
+        <dmn:inputEntry id="_57ED5C59-BCC5-4F4A-8395-75AFE5D5097F">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_1F7706CB-144C-4ED0-BA08-32B669CF5F19">
+          <dmn:text>&gt;=30</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_30ED68EA-09D8-4B64-9667-0C335EF0BCBE">
+          <dmn:text>7</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+    </dmn:decisionTable>
+  </dmn:decision>
+  <dmn:decision id="_73D17C40-5F85-4EFC-B56B-13C5E2F6BD0E" name="Extra days case 2">
+    <dmn:extensionElements/>
+    <dmn:variable id="_72EA89C1-81FF-4355-9225-91913A0F38FC" name="Extra days case 2" typeRef="number"/>
+    <dmn:informationRequirement id="_FB6FD7F8-B5BA-4D9A-B40B-9184F6A8A555">
+      <dmn:requiredInput href="#_61FB6024-92BB-4C08-BCDD-A7DEED8B394F"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_3C1AD0DD-5009-49F5-A288-1AEDA15F8ADA">
+      <dmn:requiredInput href="#_10896489-3CDD-4E39-949B-70CF76F89C00"/>
+    </dmn:informationRequirement>
+    <dmn:decisionTable id="_59534246-C09D-4EB5-A775-B47EA5D67150" hitPolicy="COLLECT" aggregation="MAX" preferredOrientation="Rule-as-Row">
+      <dmn:input id="_B9810CD0-8F70-4EA9-9507-7A42C3EBF918">
+        <dmn:inputExpression typeRef="number">
+          <dmn:text>Age</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_A28A41DE-D9A1-45A2-8ABB-AEF03B88B8D8">
+        <dmn:inputExpression typeRef="number">
+          <dmn:text>Years of Service</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:output id="_F1F24392-4925-49EB-B857-105988D5863F">
+        <dmn:defaultOutputEntry id="_6ABF51B3-0DEA-427B-9E85-8596DA0E99EF">
+          <dmn:text>0</dmn:text>
+        </dmn:defaultOutputEntry>
+      </dmn:output>
+      <dmn:annotation name="annotation-1"/>
+      <dmn:rule id="_FB718175-EAA1-480B-B7B9-C37D12E6BB52">
+        <dmn:inputEntry id="_8C84E23B-322C-4CE1-8C6E-D47C9ABE00C0">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_E778C8DA-2A61-4277-8ADF-37E68A41DB31">
+          <dmn:text>&gt;=30</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_032C7EA3-F16C-48FE-A029-00DCFAF64C16">
+          <dmn:text>4</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_DF0A0580-CC39-413D-A875-F881E3DD6900">
+        <dmn:inputEntry id="_83A3D50C-D19D-4683-A03B-FE706340664C">
+          <dmn:text>&gt;=60</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_DDB97DFC-D235-438E-ADBB-3A2C9528DAA5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_69F51593-3CAB-42BC-AF31-FEA031810B84">
+          <dmn:text>3</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+    </dmn:decisionTable>
+  </dmn:decision>
+  <dmn:decision id="_B0B9DC33-804B-4562-9A42-C9550DCCC9BE" name="Extra days case 3">
+    <dmn:extensionElements/>
+    <dmn:variable id="_16A76771-DBA6-4AC2-857F-059E7D7E6D5D" name="Extra days case 3" typeRef="number"/>
+    <dmn:informationRequirement id="_5727E17B-55A3-4CF7-A7A9-66FEDAF3A2D0">
+      <dmn:requiredInput href="#_61FB6024-92BB-4C08-BCDD-A7DEED8B394F"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_2AB2D97E-6754-4B7B-8F73-C115A31E7AD2">
+      <dmn:requiredInput href="#_10896489-3CDD-4E39-949B-70CF76F89C00"/>
+    </dmn:informationRequirement>
+    <dmn:decisionTable id="_43737151-0864-4786-95EA-F1C7781FF6B6" hitPolicy="COLLECT" aggregation="MAX" preferredOrientation="Rule-as-Row">
+      <dmn:input id="_C6E0A6C0-D47D-40F6-AE75-245AD031D99B">
+        <dmn:inputExpression typeRef="number">
+          <dmn:text>Age</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_ED540C3B-073F-4034-8B71-827A7394F21A">
+        <dmn:inputExpression typeRef="number">
+          <dmn:text>Years of Service</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:output id="_FCC2008E-1412-4271-8A50-3EE092FED539">
+        <dmn:defaultOutputEntry id="_26E20426-D089-4465-A041-79BD92B0A25C">
+          <dmn:text>0</dmn:text>
+        </dmn:defaultOutputEntry>
+      </dmn:output>
+      <dmn:annotation name="annotation-1"/>
+      <dmn:rule id="_49917FE1-0375-44E2-8CA8-7511950E260E">
+        <dmn:inputEntry id="_9634DA15-67AC-4D1B-A5DB-D1FBB56E6C72">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_C163DDA3-66D3-4B0D-BE98-FE756E9FAB2E">
+          <dmn:text>[15..30]</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_D4FBD98E-3C71-4230-B0E7-BEE13F37FD70">
+          <dmn:text>3</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_337D0DBD-AD4A-4E15-9704-97C468B6FBFF">
+        <dmn:inputEntry id="_22C6D4C3-4FB3-4E74-AD6C-0FB70B430A80">
+          <dmn:text>&gt;=45</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_84728F0B-408C-4940-B00E-5CBF9A984C1E">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_A7D167C8-F5D5-42DA-A35A-634A4C97A61C">
+          <dmn:text>2</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+    </dmn:decisionTable>
+  </dmn:decision>
+  <dmn:decision id="_D9BAD4F1-031B-4D2E-8C11-6CEA0DDDC561" name="Total Vacation Days">
+    <dmn:extensionElements/>
+    <dmn:variable id="_4E9D34DE-C6F8-40A8-B187-4B750451F1E4" name="Total Vacation Days" typeRef="number"/>
+    <dmn:informationRequirement id="_F5379B7B-6E6F-4A34-998E-6AA0C96F43D4">
+      <dmn:requiredDecision href="#_74744A00-F349-40A5-85F7-E53CFD024A12"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_115B300D-96B8-48F9-9310-C8D36D3E9EDE">
+      <dmn:requiredDecision href="#_095614F9-B4E1-4FB6-B37B-50F60FE62E4E"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_B18430CF-09FD-41EB-AA92-41B6E0BB16CB">
+      <dmn:requiredDecision href="#_73D17C40-5F85-4EFC-B56B-13C5E2F6BD0E"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_4EF64BE0-4B33-4467-BE5E-6B1E5A3FD1C4">
+      <dmn:requiredDecision href="#_B0B9DC33-804B-4562-9A42-C9550DCCC9BE"/>
+    </dmn:informationRequirement>
+    <dmn:literalExpression id="_3D20D977-183B-4404-AF28-4B95E1F02F4E">
+      <dmn:text>Base Vacation Days + max(Extra days case 1, Extra days case 3) + Extra days case 2</dmn:text>
+    </dmn:literalExpression>
+  </dmn:decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_238F630E-7983-48B0-ADD9-FD33CF023504" name="DRG">
+      <di:extension>
+        <kie:ComponentsWidthsExtension>
+          <kie:ComponentWidths dmnElementRef="_A34C83AD-882A-4541-A0E8-C9ABC7BA27F8">
+            <kie:width>190</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_380D96C9-F966-4EE6-9FD2-EC4B84785B5B">
+            <kie:width>50</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_59534246-C09D-4EB5-A775-B47EA5D67150">
+            <kie:width>50</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_43737151-0864-4786-95EA-F1C7781FF6B6">
+            <kie:width>50</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+          </kie:ComponentWidths>
+          <kie:ComponentWidths dmnElementRef="_3D20D977-183B-4404-AF28-4B95E1F02F4E">
+            <kie:width>339</kie:width>
+          </kie:ComponentWidths>
+        </kie:ComponentsWidthsExtension>
+      </di:extension>
+      <dmndi:DMNShape id="dmnshape-drg-_61FB6024-92BB-4C08-BCDD-A7DEED8B394F" dmnElementRef="_61FB6024-92BB-4C08-BCDD-A7DEED8B394F" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="544" y="540" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_10896489-3CDD-4E39-949B-70CF76F89C00" dmnElementRef="_10896489-3CDD-4E39-949B-70CF76F89C00" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="767" y="540" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_74744A00-F349-40A5-85F7-E53CFD024A12" dmnElementRef="_74744A00-F349-40A5-85F7-E53CFD024A12" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="410" y="110" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_095614F9-B4E1-4FB6-B37B-50F60FE62E4E" dmnElementRef="_095614F9-B4E1-4FB6-B37B-50F60FE62E4E" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="459" y="325" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_73D17C40-5F85-4EFC-B56B-13C5E2F6BD0E" dmnElementRef="_73D17C40-5F85-4EFC-B56B-13C5E2F6BD0E" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="671" y="325" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_B0B9DC33-804B-4562-9A42-C9550DCCC9BE" dmnElementRef="_B0B9DC33-804B-4562-9A42-C9550DCCC9BE" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="853" y="325" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_D9BAD4F1-031B-4D2E-8C11-6CEA0DDDC561" dmnElementRef="_D9BAD4F1-031B-4D2E-8C11-6CEA0DDDC561" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="744.5782561469339" y="115" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="dmnedge-drg-_86EA1FF8-F728-4B0C-B7ED-4A9F2C4BC815" dmnElementRef="_86EA1FF8-F728-4B0C-B7ED-4A9F2C4BC815">
+        <di:waypoint x="594" y="565"/>
+        <di:waypoint x="509" y="375"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_ADC2ED24-3AF5-4220-B67E-8373640EEA95-AUTO-TARGET" dmnElementRef="_ADC2ED24-3AF5-4220-B67E-8373640EEA95">
+        <di:waypoint x="817" y="565"/>
+        <di:waypoint x="509" y="375"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_FB6FD7F8-B5BA-4D9A-B40B-9184F6A8A555" dmnElementRef="_FB6FD7F8-B5BA-4D9A-B40B-9184F6A8A555">
+        <di:waypoint x="594" y="565"/>
+        <di:waypoint x="721" y="375"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_3C1AD0DD-5009-49F5-A288-1AEDA15F8ADA" dmnElementRef="_3C1AD0DD-5009-49F5-A288-1AEDA15F8ADA">
+        <di:waypoint x="817" y="565"/>
+        <di:waypoint x="771" y="350"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_5727E17B-55A3-4CF7-A7A9-66FEDAF3A2D0" dmnElementRef="_5727E17B-55A3-4CF7-A7A9-66FEDAF3A2D0">
+        <di:waypoint x="594" y="565"/>
+        <di:waypoint x="903" y="375"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_2AB2D97E-6754-4B7B-8F73-C115A31E7AD2" dmnElementRef="_2AB2D97E-6754-4B7B-8F73-C115A31E7AD2">
+        <di:waypoint x="817" y="565"/>
+        <di:waypoint x="853" y="350"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_F5379B7B-6E6F-4A34-998E-6AA0C96F43D4" dmnElementRef="_F5379B7B-6E6F-4A34-998E-6AA0C96F43D4">
+        <di:waypoint x="460" y="135"/>
+        <di:waypoint x="744.5782561469339" y="140"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_115B300D-96B8-48F9-9310-C8D36D3E9EDE" dmnElementRef="_115B300D-96B8-48F9-9310-C8D36D3E9EDE">
+        <di:waypoint x="509" y="350"/>
+        <di:waypoint x="794.5782561469339" y="165"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_B18430CF-09FD-41EB-AA92-41B6E0BB16CB" dmnElementRef="_B18430CF-09FD-41EB-AA92-41B6E0BB16CB">
+        <di:waypoint x="721" y="350"/>
+        <di:waypoint x="794.5782561469339" y="165"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_4EF64BE0-4B33-4467-BE5E-6B1E5A3FD1C4" dmnElementRef="_4EF64BE0-4B33-4467-BE5E-6B1E5A3FD1C4">
+        <di:waypoint x="903" y="350"/>
+        <di:waypoint x="794.5782561469339" y="165"/>
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</dmn:definitions>
